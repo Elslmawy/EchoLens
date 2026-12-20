@@ -1,117 +1,62 @@
-# 📹 ECHOLENS  
-Smart AI-Powered Surveillance System – Real-time Event Detection & Reporting  
-Team Member : Ahmed Dawood - Amr Khaled
+# EchoLens
 
-> **Note on this copy:** `docs/GP_Presentation_Final2025.pptx` and the YOLO weights `yolo12n.pt` are not included here to keep the repository light. The weights come from the Ultralytics YOLOv12 release; the presentation stays with the original team.
----
+AI-powered surveillance system that detects critical events in video and turns them into readable incident reports, in real time.
 
-## 🚀 Overview  
-ECHOLENS is an AI-powered surveillance system that analyzes live streams or uploaded videos, detects critical events (e.g., theft, fights, accidents, vandalism), and generates descriptive reports in real time.  
-It integrates with **n8n workflows** to send automated alerts via Gmail and log event metadata into Google Sheets.  
+Graduation project, B.S. Artificial Intelligence, Al Alamein International University, 2025.
 
----
+Team: Ahmed Dawood, Amr Khaled, Mohamed Talat Elslmawy.
 
-## 📂 Project Structure  
+## What it does
 
-```bash
-.
-├── app.py                       # Main Flask application (entry point)
-├── utils.py                     # Utility functions
-├── grad.ipynb                   # Jupyter notebook (experiments / prototyping)
-├── requirements.txt             # Project dependencies
-├── static/                      # Static files (CSS, JS, images)
-├── templates/                   # HTML templates for Flask
-├── uploads/                     # Uploaded videos
-├── outputs/                     # Processed outputs & reports
-├── workflow(alert+storing).json # n8n workflow file
-├── yolov12n.pt                  # Pre-trained YOLO model
-└── README.md                    # Documentation
+EchoLens analyzes live streams or uploaded footage, detects events such as theft, fights, accidents and vandalism, and generates a descriptive report for each one. Detected incidents are pushed through an n8n workflow that sends Gmail alerts and logs the event metadata to Google Sheets.
+
+## Stack
+
+- YOLOv12 for object detection
+- I3D for action recognition
+- Gemini for narrative event summaries
+- Flask for the web interface
+- n8n for alerting and logging
+
+## Structure
 
 ```
-
-## ⚙️ Installation  
-
-### 1️⃣ Clone the Repository  
-```bash
-git clone https://github.com/Ahmed-dawood10/Echolens.git
-cd Echolens
+app.py                          Flask entry point
+utils.py                        detection, recognition and summarisation helpers
+grad.ipynb                      experiments and prototyping
+templates/ static/              UI
+workflow(alert+storing).json    n8n workflow
 ```
 
-### 2️⃣ Create Virtual Environment & Install Dependencies
-# Option 1: Using venv (default)
+## Running it
+
+```bash
+git clone https://github.com/Elslmawy/EchoLens.git
+cd EchoLens
 python -m venv venv
-
-source venv/bin/activate   # Linux/Mac
-
-venv\Scripts\activate      # Windows
-
+source venv/bin/activate
 pip install -r requirements.txt
+```
 
-# Option 2: Using conda
-conda create -n myenv python=3.9
+Set your Gemini key as an environment variable before starting:
 
-conda activate myenv
+```bash
+export GEMINI_API_KEY=your_key_here
+```
 
-pip install -r requirements.txt
+Then:
 
+```bash
+flask run
+```
 
+The app runs at http://127.0.0.1:5000/
 
-### 3️⃣ Run Flask App
-**By default, the app runs on:
-👉 http://127.0.0.1:5000/**
+## n8n alerts
 
+Import `workflow(alert+storing).json` into your n8n instance, activate it, and set `WEBHOOK_URL` in the templates to your n8n endpoint.
 
-## 🔄 Workflow Integration (n8n)  
+## Notes
 
-1. Import the workflow file into your n8n instance:  
-   - File: **`workflow(alert+storing).json`**  
-
-2. Make sure the workflow is **Active** on your n8n server or local machine.  
-
-3. Update the **Webhook URL** in `analysis.html and live.html` to match your n8n webhook endpoint:  
-   ```python
-   WEBHOOK_URL = "http://localhost:5678/webhook/echolens-alert"
-
-Replace localhost with your server’s IP/domain if deployed.
-
-The workflow will:
-
-Send email alerts via Gmail for detected incidents.
-
-Store event metadata in Google Sheets automatically.
-
-
-
-## 🧪 Usage  
-
-- **Upload Mode** → Upload a recorded surveillance video via the web dashboard.  
-- **Live Mode** → Connect a real-time stream (e.g., RTSP feed from camera).  
-
-The system will:  
-1. Detect objects, track movements, and identify abnormal events.  
-2. Generate descriptive incident reports.  
-3. Trigger alerts and log data via the n8n workflow.
-
-
-## 🎯 Future Enhancements  
-- Edge deployment directly on cameras.  
-- Cross-camera unified tracking with unique IDs.  
-- Integration with enterprise VMS & smart city platforms.  
-
-
-
-## 👤 Author  
-Developed by **Echolens Team** 
-
-📧 Contact: ahmeddawood0001@gmail.com - Amrofficalwork2025@gmail.com
-
-
-## 📸 Screenshots  
-![Dashboard Screenshot](assets/Demo2.png)  
-![Dashboard Screenshot](assets/Demo1.png)  
-
-## 🔄 Workflow Diagram  
-![Workflow](assets/workflow.png)  
-
-
-
+- Model weights (`yolo12n.pt`) and the project presentation are not included here. Download the weights from the original repository.
+- Never commit `.env`. Keys belong in environment variables.
