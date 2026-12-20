@@ -1,12 +1,11 @@
 # 📹 ECHOLENS  
 Smart AI-Powered Surveillance System – Real-time Event Detection & Reporting  
 Team Member : Ahmed Dawood - Amr Khaled
+
+> **Note on this copy:** `docs/GP_Presentation_Final2025.pptx` and the YOLO weights `yolo12n.pt` are not included here to keep the repository light. The weights come from the Ultralytics YOLOv12 release; the presentation stays with the original team.
 ---
 
 ## 🚀 Overview  
----
-
-**Note on this copy:** `docs/GP_Presentation_Final2025.pptx` and the YOLO weights `yolo12n.pt` are not included in this repository to keep it light. The weights can be downloaded from the Ultralytics YOLOv12 release; the presentation lives with the original team.
 ECHOLENS is an AI-powered surveillance system that analyzes live streams or uploaded videos, detects critical events (e.g., theft, fights, accidents, vandalism), and generates descriptive reports in real time.  
 It integrates with **n8n workflows** to send automated alerts via Gmail and log event metadata into Google Sheets.  
 
